@@ -29,25 +29,18 @@ pre{background:var(--code);border-radius:8px;padding:10px;overflow-x:auto;margin
 </head>
 <body>
 <main>
-<div class="top"><div><h1>📦 Winter</h1><div class="sub" id="who"></div></div><button id="out" class="hide">ออกจากระบบ</button></div>
-
-<div id="login">
-  <p>ล็อกอินเพื่อเก็บและเปิดดูโค้ดได้จากทุกเครื่อง</p>
-  <button class="p" id="in">เข้าสู่ระบบด้วย Google</button>
-  <p class="sub" id="err"></p>
+<div class="top"><div><h1>📦 Winter</h1><div class="sub" id="who"></div></div><div class="acts"><button id="in" class="p">เข้าสู่ระบบด้วย Google</button><button id="out" class="hide">ออกจากระบบ</button></div></div>
+<div class="row" id="tabs"><button id="tS" class="p">แชร์ร่วมกัน</button><button id="tM" class="hide">ของฉัน</button></div>
+<div id="err" class="sub"></div>
+<div id="form" class="card hide" style="margin-top:0">
+  <div class="row"><input id="t" placeholder="ชื่อโค้ด"><select id="l" style="max-width:140px"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>SQL</option><option>Bash</option><option>อื่นๆ</option></select></div>
+  <textarea id="c" placeholder="วางโค้ดที่นี่"></textarea>
+  <label class="sub" style="display:block;margin:8px 0"><input type="checkbox" id="sh" style="width:auto"> แชร์ให้ทุกคนเห็น (ไม่ต้องล็อกอินก็ดูได้)</label>
+  <button class="p" id="save">บันทึก</button>
 </div>
-
-<div id="app" class="hide">
-  <div class="card" style="margin-top:0">
-    <div class="row"><input id="t" placeholder="ชื่อโค้ด"><select id="l" style="max-width:140px"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>SQL</option><option>Bash</option><option>อื่นๆ</option></select></div>
-    <textarea id="c" placeholder="วางโค้ดที่นี่"></textarea>
-    <div class="row" style="margin-top:8px"><button class="p" id="save">บันทึก</button></div>
-  </div>
-  <input id="q" placeholder="ค้นหา…" style="margin-top:16px">
-  <div id="list"></div>
-</div>
+<input id="q" placeholder="ค้นหา…" style="margin-top:16px">
+<div id="list"></div>
 </main>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -62,45 +55,55 @@ var firebaseConfig = {
 // ===========================================================================================
 
 var $=function(i){return document.getElementById(i)};
-var items=[],unsub=null,uid=null;
+var mine=[],shared=[],tab="S",uid=null,user=null,u1=null;
 try{firebase.initializeApp(firebaseConfig)}catch(e){$("err").textContent="ตั้งค่า Firebase ไม่ถูกต้อง: "+e.message}
 var auth=firebase.auth(),db=firebase.firestore();
-
-$("in").onclick=function(){
-  $("err").textContent="";
-  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$("err").textContent=e.message});
-};
-$("out").onclick=function(){auth.signOut()};
-
-auth.onAuthStateChanged(function(u){
-  if(unsub){unsub();unsub=null}
-  if(!u){uid=null;items=[];$("login").classList.remove("hide");$("app").classList.add("hide");$("out").classList.add("hide");$("who").textContent="";return}
-  uid=u.uid;
-  $("login").classList.add("hide");$("app").classList.remove("hide");$("out").classList.remove("hide");
-  $("who").textContent=u.email||"";
-  unsub=col().onSnapshot(function(s){
-    items=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});
-    render();
-  },function(e){$("who").textContent="อ่านข้อมูลไม่ได้: "+e.message});
-});
-
 function col(){return db.collection("users").doc(uid).collection("snippets")}
-
+var SH=db.collection("shared");
+$("in").onclick=function(){$("err").textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$("err").textContent=e.message})};
+$("out").onclick=function(){auth.signOut()};
+$("tS").onclick=function(){setTab("S")};$("tM").onclick=function(){setTab("M")};
+function setTab(t){tab=t;$("tS").className=t=="S"?"p":"";$("tM").className=(t=="M"?"p":"")+(uid?"":" hide");$("form").classList.toggle("hide",!(t=="M"&&uid));render()}
+SH.onSnapshot(function(s){shared=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(e){$("err").textContent="อ่านข้อมูลแชร์ไม่ได้: "+e.message});
+auth.onAuthStateChanged(function(u){
+  if(u1){u1();u1=null}
+  user=u;uid=u?u.uid:null;mine=[];
+  $("in").classList.toggle("hide",!!u);$("out").classList.toggle("hide",!u);
+  $("tM").classList.toggle("hide",!u);$("who").textContent=u?(u.email||""):"";
+  if(u){u1=col().onSnapshot(function(s){mine=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(e){$("err").textContent="อ่านข้อมูลไม่ได้: "+e.message})}
+  setTab(u?"M":"S");
+});
+function btn(t,f){var b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
 function render(){
   var q=$("q").value.toLowerCase(),box=$("list");box.textContent="";
-  var shown=items.filter(function(x){return((x.title||"")+(x.code||"")+(x.lang||"")).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+  var src=tab=="M"?mine:shared;
+  var shown=src.filter(function(x){return((x.title||"")+(x.code||"")+(x.lang||"")).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
   if(!shown.length){var e=document.createElement("div");e.className="sub";e.style.marginTop="14px";e.textContent="ยังไม่มีโค้ด";box.appendChild(e);return}
   shown.forEach(function(x){
+    var own=uid&&(tab=="M"||x.uid===uid);
     var d=document.createElement("div");d.className="card";
     var h=document.createElement("div");h.className="row";h.style.justifyContent="space-between";h.style.alignItems="center";h.style.marginBottom="0";
-    var l=document.createElement("div");var h3=document.createElement("h3");h3.textContent=x.title;var tg=document.createElement("div");tg.className="tag";tg.textContent=x.lang+" · "+new Date(x.ts||0).toLocaleDateString("th-TH");l.appendChild(h3);l.appendChild(tg);
+    var l=document.createElement("div");var h3=document.createElement("h3");h3.textContent=x.title;var tg=document.createElement("div");tg.className="tag";
+    tg.textContent=x.lang+" · "+new Date(x.ts||0).toLocaleDateString("th-TH")+(tab=="S"&&x.owner?" · โดย "+x.owner:"")+(tab=="M"&&x.shared?" · แชร์อยู่":"");
+    l.appendChild(h3);l.appendChild(tg);
     var a=document.createElement("div");a.className="acts";
-    var cp=document.createElement("button");cp.textContent="คัดลอก";cp.onclick=function(){copy(x.code,cp)};
-    var dl=document.createElement("button");dl.textContent="ลบ";dl.onclick=function(){if(dl.dataset.s){col().doc(x.id).delete()}else{dl.dataset.s=1;dl.textContent="ยืนยัน?";setTimeout(function(){dl.textContent="ลบ";delete dl.dataset.s},3000)}};
-    a.appendChild(cp);a.appendChild(dl);h.appendChild(l);h.appendChild(a);
+    var cp=btn("คัดลอก",function(){copy(x.code,cp)});a.appendChild(cp);
+    if(tab=="M"){a.appendChild(btn(x.shared?"เลิกแชร์":"แชร์",function(){toggle(x)}))}
+    if(own){var dl=btn("ลบ",function(){if(dl.dataset.s){del(x)}else{dl.dataset.s=1;dl.textContent="ยืนยัน?";setTimeout(function(){dl.textContent="ลบ";delete dl.dataset.s},3000)}});a.appendChild(dl)}
+    h.appendChild(l);h.appendChild(a);
     var p=document.createElement("pre");p.textContent=x.code;
     d.appendChild(h);d.appendChild(p);box.appendChild(d);
   });
+}
+function pub(id,x){return SH.doc(id).set({title:x.title,lang:x.lang,code:x.code,ts:x.ts,uid:uid,owner:(user&&user.displayName)||"ไม่ระบุชื่อ"})}
+function toggle(x){
+  var on=!x.shared,p=on?pub(x.id,x):SH.doc(x.id).delete();
+  p.then(function(){return col().doc(x.id).update({shared:on})}).catch(function(e){alert("ทำไม่ได้: "+e.message)});
+}
+function del(x){
+  var ps=[col().doc(x.id).delete()];
+  if(x.shared||tab=="S")ps.push(SH.doc(x.id).delete());
+  Promise.all(ps).catch(function(e){alert("ลบไม่ได้: "+e.message)});
 }
 function copy(t,b){
   function ok(){b.textContent="คัดลอกแล้ว ✓";setTimeout(function(){b.textContent="คัดลอก"},1500)}
@@ -110,7 +113,9 @@ function copy(t,b){
 $("save").onclick=function(){
   var t=$("t").value.trim(),c=$("c").value;
   if(!t||!c.trim()||!uid)return;
-  col().add({title:t,lang:$("l").value,code:c,ts:Date.now()}).then(function(){$("t").value="";$("c").value=""}).catch(function(e){alert("บันทึกไม่ได้: "+e.message)});
+  var x={title:t,lang:$("l").value,code:c,ts:Date.now(),shared:$("sh").checked};
+  var ref=col().doc();
+  ref.set(x).then(function(){return x.shared?pub(ref.id,x):null}).then(function(){$("t").value="";$("c").value="";$("sh").checked=false}).catch(function(e){alert("บันทึกไม่ได้: "+e.message)});
 };
 $("q").oninput=render;
 </script>
