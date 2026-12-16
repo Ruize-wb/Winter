@@ -76,7 +76,8 @@ option{background:#16102e;color:#fff}
 textarea{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;min-height:140px;white-space:pre}
 input[type=checkbox]{accent-color:#a66bff;vertical-align:middle}
 .row{display:flex;gap:8px;margin-bottom:8px}
-#q{margin-top:18px;border-radius:999px;padding-left:18px}
+#q{border-radius:999px;padding-left:18px}
+#so{max-width:176px;border-radius:999px}
 
 button{
   padding:9px 18px;border:1px solid var(--bd);border-radius:999px;
@@ -106,21 +107,23 @@ button.p:hover{box-shadow:0 0 26px rgba(190,120,255,.8),inset 0 1px 0 rgba(255,2
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--holo);opacity:.8}
 .card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;
   background:radial-gradient(closest-side,rgba(180,140,255,.28),transparent);pointer-events:none}
-#modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;
+#modal,#dm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;
   background:rgba(4,2,14,.65);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fd .18s ease}
-#modal.hide{display:none}
-#form{margin:0;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:pop .24s cubic-bezier(.2,1.3,.4,1)}
+#modal.hide,#dm.hide{display:none}
+#form,#dbox{margin:0;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:pop .24s cubic-bezier(.2,1.3,.4,1)}
 .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .mh h2{margin:0;font:800 1rem var(--disp);letter-spacing:.12em;text-transform:uppercase;background:var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .x{padding:4px 12px;font-size:1.1rem;line-height:1}
 @keyframes fd{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 .card h3{margin:0;font-size:1.02rem;font-weight:600}
-#list{counter-reset:n}
-#list .card{counter-increment:n}
-#list .card h3::before{content:counter(n,decimal-leading-zero);margin-right:10px;
-  font:800 .95rem var(--disp);background:var(--holo);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent}
+.desc{color:#cfc9f5;font-size:.9rem;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+.num{margin-right:10px;font:800 .95rem var(--disp);background:var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.item{cursor:pointer;padding:12px 16px;transition:transform .15s,border-color .2s,box-shadow .2s}
+.item:hover,.item:focus-visible{outline:none;border-color:var(--ac);transform:translateY(-2px);box-shadow:0 10px 40px rgba(10,4,40,.55),0 0 22px rgba(180,140,255,.4)}
+.chev{color:var(--ac);font-size:1.5rem;line-height:1;flex:none;margin-left:10px}
+.pv{color:var(--mut);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.item .grow{min-width:0;flex:1}
 .tag{font-size:.74rem;color:var(--mut);margin-top:2px;letter-spacing:.02em}
 pre{
   background:var(--code);border:1px solid rgba(180,160,255,.18);border-radius:14px;
@@ -150,14 +153,16 @@ pre::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:rgba(1
 <div class="row" id="tabs" style="align-items:center"><button id="tS" class="p">แชร์ร่วมกัน</button><button id="tM" class="hide">ของฉัน</button><button id="add" class="p hide" style="margin-left:auto">＋ เพิ่มโค้ด</button></div>
 <div id="err" class="sub"></div>
 <div id="modal" class="hide"><div id="form" class="card">
-  <div class="mh"><h2>New Snippet</h2><button class="x" id="cl" aria-label="ปิด">✕</button></div>
+  <div class="mh"><h2 id="mt">New Snippet</h2><button class="x" id="cl" aria-label="ปิด">✕</button></div>
   <div class="row"><input id="t" placeholder="ชื่อโค้ด"><select id="l" style="max-width:140px"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>SQL</option><option>Bash</option><option>อื่นๆ</option></select></div>
+  <textarea id="d" placeholder="รายละเอียด / คำอธิบาย (ไม่บังคับ)" style="min-height:72px;margin-bottom:8px;white-space:pre-wrap;font-family:inherit;font-size:.92rem"></textarea>
   <textarea id="c" placeholder="วางโค้ดที่นี่"></textarea>
   <label class="sub" style="display:block;margin:10px 0"><input type="checkbox" id="sh" style="width:auto"> แชร์ให้ทุกคนเห็น (ไม่ต้องล็อกอินก็ดูได้)</label>
   <button class="p" id="save">บันทึก</button>
 </div></div>
-<input id="q" placeholder="ค้นหา…">
+<div class="row" style="margin-top:18px"><input id="q" placeholder="ค้นหา…"><select id="so" aria-label="เรียงลำดับ"><option value="n">ใหม่ → เก่า</option><option value="o">เก่า → ใหม่</option><option value="a">เลข/ชื่อ น้อย → มาก</option><option value="z">เลข/ชื่อ มาก → น้อย</option></select></div>
 <div id="list"></div>
+<div id="dm" class="hide"><div id="dbox" class="card"></div></div>
 <div class="foot">FUTURE <b>IN PROGRESS</b> · 2000</div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -192,34 +197,66 @@ auth.onAuthStateChanged(function(u){
   if(u){u1=col().onSnapshot(function(s){mine=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(e){$("err").textContent="อ่านข้อมูลไม่ได้: "+e.message})}
   setTab(u?"M":"S");
 });
-function openM(){$("modal").classList.remove("hide");setTimeout(function(){$("t").focus()},50)}
+var editId=null;
+function clearF(){$("t").value="";$("d").value="";$("c").value="";$("sh").checked=false}
+function openM(x){
+  if(x){editId=x.id;$("t").value=x.title||"";$("d").value=x.desc||"";$("c").value=x.code||"";$("l").value=x.lang||"JavaScript";$("sh").checked=!!x.shared||tab=="S";$("mt").textContent="Edit Snippet"}
+  else{if(editId)clearF();editId=null;$("mt").textContent="New Snippet"}
+  $("modal").classList.remove("hide");setTimeout(function(){$("t").focus()},50)}
 function closeM(){$("modal").classList.add("hide")}
-$("add").onclick=openM;$("cl").onclick=closeM;
+$("add").onclick=function(){openM()};$("cl").onclick=closeM;
 $("modal").onclick=function(e){if(e.target===this)closeM()};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeM();closeD()}});
 function btn(t,f){var b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
+function nat(a,b){return String(a.title||"").localeCompare(String(b.title||""),"th",{numeric:true})}
+function numMap(src){var m={};src.slice().sort(function(a,b){return(a.ts||0)-(b.ts||0)}).forEach(function(x,i){m[x.id]=("0"+(i+1)).slice(-2)});return m}
+var openId=null;
+function openD(id){openId=id;refreshDetail()}
+function closeD(){openId=null;$("dm").classList.add("hide")}
 function render(){
-  var q=$("q").value.toLowerCase(),box=$("list");box.textContent="";
-  var src=tab=="M"?mine:shared;
-  var shown=src.filter(function(x){return((x.title||"")+(x.code||"")+(x.lang||"")).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});
-  if(!shown.length){var e=document.createElement("div");e.className="sub";e.style.marginTop="14px";e.textContent="ยังไม่มีโค้ด";box.appendChild(e);return}
+  var q=$("q").value.toLowerCase(),box=$("list"),so=$("so").value;box.textContent="";
+  var src=tab=="M"?mine:shared,nm=numMap(src);
+  var shown=src.filter(function(x){return((x.title||"")+(x.desc||"")+(x.code||"")+(x.lang||"")).toLowerCase().indexOf(q)>-1});
+  shown.sort(function(a,b){return so=="o"?(a.ts||0)-(b.ts||0):so=="a"?nat(a,b):so=="z"?nat(b,a):(b.ts||0)-(a.ts||0)});
+  if(!shown.length){var e=document.createElement("div");e.className="sub";e.style.marginTop="14px";e.textContent="ยังไม่มีโค้ด";box.appendChild(e);refreshDetail();return}
   shown.forEach(function(x){
-    var own=uid&&(tab=="M"||x.uid===uid);
-    var d=document.createElement("div");d.className="card";
-    var h=document.createElement("div");h.className="row";h.style.justifyContent="space-between";h.style.alignItems="center";h.style.marginBottom="0";
-    var l=document.createElement("div");var h3=document.createElement("h3");h3.textContent=x.title;var tg=document.createElement("div");tg.className="tag";
-    tg.textContent=x.lang+" · "+new Date(x.ts||0).toLocaleDateString("th-TH")+(tab=="S"&&x.owner?" · โดย "+x.owner:"")+(tab=="M"&&x.shared?" · แชร์อยู่":"");
-    l.appendChild(h3);l.appendChild(tg);
-    var a=document.createElement("div");a.className="acts";
-    var cp=btn("คัดลอก",function(){copy(x.code,cp)});a.appendChild(cp);
-    if(tab=="M"){a.appendChild(btn(x.shared?"เลิกแชร์":"แชร์",function(){toggle(x)}))}
-    if(own){var dl=btn("ลบ",function(){if(dl.dataset.s){del(x)}else{dl.dataset.s=1;dl.textContent="ยืนยัน?";setTimeout(function(){dl.textContent="ลบ";delete dl.dataset.s},3000)}});a.appendChild(dl)}
-    h.appendChild(l);h.appendChild(a);
-    var p=document.createElement("pre");p.textContent=x.code;
-    d.appendChild(h);d.appendChild(p);box.appendChild(d);
+    var d=document.createElement("div");d.className="card item";d.tabIndex=0;d.setAttribute("role","button");
+    var h=document.createElement("div");h.className="row";h.style.alignItems="center";h.style.marginBottom="0";
+    var l=document.createElement("div");l.className="grow";
+    var h3=document.createElement("h3");var nu=document.createElement("span");nu.className="num";nu.textContent=nm[x.id];h3.appendChild(nu);h3.appendChild(document.createTextNode(x.title||""));
+    l.appendChild(h3);l.appendChild(tagEl(x));
+    if(x.desc){var pv=document.createElement("div");pv.className="pv";pv.textContent=x.desc;l.appendChild(pv)}
+    var c=document.createElement("div");c.className="chev";c.textContent="›";
+    h.appendChild(l);h.appendChild(c);d.appendChild(h);
+    d.onclick=function(){openD(x.id)};
+    d.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openD(x.id)}};
+    box.appendChild(d);
   });
+  refreshDetail();
 }
-function pub(id,x){return SH.doc(id).set({title:x.title,lang:x.lang,code:x.code,ts:x.ts,uid:uid,owner:(user&&user.displayName)||"ไม่ระบุชื่อ"})}
+function tagEl(x){var tg=document.createElement("div");tg.className="tag";
+  tg.textContent=(x.lang||"")+" · "+new Date(x.ts||0).toLocaleDateString("th-TH")+(tab=="S"&&x.owner?" · โดย "+x.owner:"")+(tab=="M"&&x.shared?" · แชร์อยู่":"");return tg}
+function refreshDetail(){
+  if(!openId)return;
+  var src=tab=="M"?mine:shared,x=src.filter(function(y){return y.id===openId})[0];
+  if(!x){closeD();return}
+  var own=uid&&(tab=="M"||x.uid===uid),box=$("dbox");box.textContent="";
+  var h=document.createElement("div");h.className="mh";
+  var l=document.createElement("div");var h3=document.createElement("h3");var nu=document.createElement("span");nu.className="num";nu.textContent=numMap(src)[x.id];
+  h3.appendChild(nu);h3.appendChild(document.createTextNode(x.title||""));l.appendChild(h3);l.appendChild(tagEl(x));
+  var cx=btn("✕",closeD);cx.className="x";cx.setAttribute("aria-label","ปิด");
+  h.appendChild(l);h.appendChild(cx);box.appendChild(h);
+  if(x.desc){var ds=document.createElement("div");ds.className="desc";ds.style.marginBottom="10px";ds.textContent=x.desc;box.appendChild(ds)}
+  var p=document.createElement("pre");p.textContent=x.code;box.appendChild(p);
+  var a=document.createElement("div");a.className="acts";a.style.marginTop="10px";
+  var cp=btn("คัดลอก",function(){copy(x.code,cp)});a.appendChild(cp);
+  if(tab=="M"){a.appendChild(btn(x.shared?"เลิกแชร์":"แชร์",function(){toggle(x)}))}
+  if(own){a.appendChild(btn("แก้ไข",function(){closeD();openM(x)}));var dl=btn("ลบ",function(){if(dl.dataset.s){del(x)}else{dl.dataset.s=1;dl.textContent="ยืนยัน?";setTimeout(function(){dl.textContent="ลบ";delete dl.dataset.s},3000)}});a.appendChild(dl)}
+  box.appendChild(a);$("dm").classList.remove("hide");
+}
+$("dm").onclick=function(e){if(e.target===this)closeD()};
+$("so").onchange=render;
+function pub(id,x){return SH.doc(id).set({title:x.title,lang:x.lang,code:x.code,desc:x.desc||"",ts:x.ts,uid:uid,owner:(user&&user.displayName)||"ไม่ระบุชื่อ"})}
 function toggle(x){
   var on=!x.shared,p=on?pub(x.id,x):SH.doc(x.id).delete();
   p.then(function(){return col().doc(x.id).update({shared:on})}).catch(function(e){alert("ทำไม่ได้: "+e.message)});
@@ -227,7 +264,7 @@ function toggle(x){
 function del(x){
   var ps=[col().doc(x.id).delete()];
   if(x.shared||tab=="S")ps.push(SH.doc(x.id).delete());
-  Promise.all(ps).catch(function(e){alert("ลบไม่ได้: "+e.message)});
+  Promise.all(ps).then(closeD).catch(function(e){alert("ลบไม่ได้: "+e.message)});
 }
 function copy(t,b){
   function ok(){b.textContent="คัดลอกแล้ว ✓";setTimeout(function(){b.textContent="คัดลอก"},1500)}
@@ -237,9 +274,19 @@ function copy(t,b){
 $("save").onclick=function(){
   var t=$("t").value.trim(),c=$("c").value;
   if(!t||!c.trim()||!uid)return;
-  var x={title:t,lang:$("l").value,code:c,ts:Date.now(),shared:$("sh").checked};
+  var x={title:t,lang:$("l").value,code:c,desc:$("d").value.trim(),ts:Date.now(),shared:$("sh").checked};
+  var fin=function(){clearF();editId=null;closeM()},bad=function(e){alert("บันทึกไม่ได้: "+e.message)};
+  if(editId){
+    var id=editId,find=function(a){return a.filter(function(y){return y.id===id})[0]};
+    var m=find(mine),o=m||find(shared)||{},was=!!(m&&m.shared)||!!find(shared);
+    x.ts=o.ts||x.ts;
+    col().doc(id).set(x,{merge:true})
+      .then(function(){return x.shared?pub(id,x):(was?SH.doc(id).delete():null)})
+      .then(fin).catch(bad);
+    return;
+  }
   var ref=col().doc();
-  ref.set(x).then(function(){return x.shared?pub(ref.id,x):null}).then(function(){$("t").value="";$("c").value="";$("sh").checked=false;closeM()}).catch(function(e){alert("บันทึกไม่ได้: "+e.message)});
+  ref.set(x).then(function(){return x.shared?pub(ref.id,x):null}).then(fin).catch(bad);
 };
 $("q").oninput=render;
 </script>
