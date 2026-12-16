@@ -4,42 +4,151 @@
 <meta charset="utf-8">
 <title>Winter - คลังเก็บโค้ด</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07050f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9c2ff'/%3E%3Cstop offset='.5' stop-color='%23a66bff'/%3E%3Cstop offset='1' stop-color='%236a3de8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23120a28'/%3E%3Cg stroke='url(%23g)' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M32 8V56M32 16L25 9M32 16L39 9M32 25L26 19M32 25L38 19'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 32 32)'/%3E%3Cuse href='%23a' transform='rotate(120 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf9f6;--fg:#1f1f1d;--mut:#6b6a65;--card:#fff;--bd:#e2e0d8;--ac:#c4552d;--code:#f1efe8}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1b19;--fg:#ecebe6;--mut:#9b9a93;--card:#262624;--bd:#3a3a36;--ac:#e8845f;--code:#141413}}
+:root{
+  --bg:#07050f;--fg:#ecebff;--mut:#9a93c4;
+  --card:rgba(32,22,66,.45);--bd:rgba(180,160,255,.26);
+  --ac:#b48cff;--ac2:#6a3de8;--code:rgba(6,4,18,.72);
+  --holo:linear-gradient(120deg,#7df9ff,#b48cff 30%,#ff8ad8 62%,#ffd88a);
+  --chrome:linear-gradient(180deg,#fff 0%,#d9d6f2 38%,#6f6b99 50%,#cfcaff 62%,#fff 100%);
+  --disp:"Orbitron","Prompt",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Noto Sans Thai",sans-serif}
-main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:1.4rem;margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
-.sub{color:var(--mut);font-size:.85rem}
-input,textarea,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+html{background:var(--bg)}
+body{
+  margin:0;color:var(--fg);min-height:100vh;
+  font:16px/1.55 "Prompt",system-ui,"Noto Sans Thai",sans-serif;
+  background:
+    radial-gradient(60% 38% at 88% 0%,rgba(150,90,255,.38),transparent 70%),
+    radial-gradient(50% 40% at 0% 28%,rgba(60,120,255,.24),transparent 70%),
+    radial-gradient(50% 40% at 100% 92%,rgba(255,100,200,.18),transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+body::before{ /* wireframe grid */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(180,160,255,.07) 1px,transparent 1px) 0 0/42px 42px,
+    linear-gradient(90deg,rgba(180,160,255,.07) 1px,transparent 1px) 0 0/42px 42px;
+  -webkit-mask-image:radial-gradient(75% 65% at 50% 35%,#000,transparent);
+  mask-image:radial-gradient(75% 65% at 50% 35%,#000,transparent);
+}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 16px 70px}
+
+/* sparkles */
+.spark{position:fixed;z-index:0;pointer-events:none;width:26px;height:26px;
+  background:var(--holo);opacity:.8;filter:drop-shadow(0 0 8px rgba(180,140,255,.9));
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation:tw 3.2s ease-in-out infinite}
+.spark.a{top:8%;right:7%}
+.spark.b{top:46%;left:3%;width:16px;height:16px;animation-delay:1s}
+.spark.c{bottom:9%;right:12%;width:20px;height:20px;animation-delay:2s}
+@keyframes tw{0%,100%{transform:scale(.55) rotate(0);opacity:.35}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+
+/* header */
+.eyebrow{font:500 .68rem/1 var(--disp);letter-spacing:.22em;color:var(--mut);margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(166,107,255,.8))}
+h1{margin:0;font:900 2rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(90,60,190,.7)) drop-shadow(0 0 14px rgba(180,140,255,.45))}
+.sub{color:var(--mut);font-size:.82rem;font-weight:300}
+#who{margin-top:4px;word-break:break-all}
+
+/* form controls */
+input,textarea,select{
+  width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;
+  background:rgba(255,255,255,.05);color:var(--fg);font:inherit;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#7d77a8}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac);
+  box-shadow:0 0 0 3px rgba(180,140,255,.22),0 0 18px rgba(180,140,255,.28)}
+option{background:#16102e;color:#fff}
 textarea{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;min-height:140px;white-space:pre}
+input[type=checkbox]{accent-color:#a66bff;vertical-align:middle}
 .row{display:flex;gap:8px;margin-bottom:8px}
-button{padding:9px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
-button.p{background:var(--ac);border-color:var(--ac);color:#fff}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:12px}
-.card h3{margin:0;font-size:1rem}
-.tag{font-size:.75rem;color:var(--mut)}
-pre{background:var(--code);border-radius:8px;padding:10px;overflow-x:auto;margin:8px 0;font-size:.82rem;max-height:320px}
-.acts{display:flex;gap:6px}
+#q{margin-top:18px;border-radius:999px;padding-left:18px}
+
+button{
+  padding:9px 18px;border:1px solid var(--bd);border-radius:999px;
+  background:rgba(255,255,255,.06);color:var(--fg);font:500 .9rem "Prompt",sans-serif;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
+button:hover{border-color:var(--ac);box-shadow:0 0 16px rgba(180,140,255,.4);transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.98)}
+button.p{
+  border-color:rgba(255,255,255,.35);color:#fff;
+  background:linear-gradient(120deg,#7a4dff,#c46bff 55%,#5cc8ff);
+  box-shadow:0 0 18px rgba(150,90,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+button.p:hover{box-shadow:0 0 26px rgba(190,120,255,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{padding:6px 13px;font-size:.8rem}
 .hide{display:none}
-#login{text-align:center;padding:40px 0}
+#tabs{margin-bottom:14px}
+#err{color:#ff9ad0;min-height:0}
+
+/* glass cards */
+.card{
+  position:relative;margin-top:14px;padding:14px 16px;border-radius:20px;
+  background:var(--card);border:1px solid var(--bd);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 10px 40px rgba(10,4,40,.55),inset 0 1px 0 rgba(255,255,255,.12);
+  overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--holo);opacity:.8}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;
+  background:radial-gradient(closest-side,rgba(180,140,255,.28),transparent);pointer-events:none}
+#form{margin-top:0}
+.card h3{margin:0;font-size:1.02rem;font-weight:600}
+#list{counter-reset:n}
+#list .card{counter-increment:n}
+#list .card h3::before{content:counter(n,decimal-leading-zero);margin-right:10px;
+  font:800 .95rem var(--disp);background:var(--holo);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+.tag{font-size:.74rem;color:var(--mut);margin-top:2px;letter-spacing:.02em}
+pre{
+  background:var(--code);border:1px solid rgba(180,160,255,.18);border-radius:14px;
+  padding:12px;overflow-x:auto;margin:10px 0 2px;font-size:.82rem;max-height:320px;color:#e4dfff;
+  box-shadow:inset 0 0 24px rgba(106,61,232,.15)}
+pre::-webkit-scrollbar,textarea::-webkit-scrollbar{height:8px;width:8px}
+pre::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:rgba(180,140,255,.4);border-radius:8px}
+
+.foot{margin-top:40px;text-align:center;font:500 .66rem var(--disp);letter-spacing:.24em;color:#6f69a0}
+.foot b{background:var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:800}
+
+@media(max-width:480px){h1{font-size:1.6rem}.logo{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
 </style>
 </head>
 <body>
+<div class="spark a" aria-hidden="true"></div><div class="spark b" aria-hidden="true"></div><div class="spark c" aria-hidden="true"></div>
 <main>
-<div class="top"><div><h1>📦 Winter</h1><div class="sub" id="who"></div></div><div class="acts"><button id="in" class="p">เข้าสู่ระบบด้วย Google</button><button id="out" class="hide">ออกจากระบบ</button></div></div>
+<div class="eyebrow">// Y2K_SNIPPET_VAULT · v2.4</div>
+<div class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d6ff"/><stop offset=".5" stop-color="#a66bff"/><stop offset="1" stop-color="#6a3de8"/></linearGradient></defs><g stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" fill="none"><g id="la"><path d="M32 6V58M32 15L25 8M32 15L39 8M32 24L26 18M32 24L38 18"/></g><use href="#la" transform="rotate(60 32 32)"/><use href="#la" transform="rotate(120 32 32)"/></g><circle cx="32" cy="32" r="3.2" fill="#fff"/></svg>
+    <div><h1>Winter</h1><div class="sub" id="who"></div></div>
+  </div>
+  <div class="acts"><button id="in" class="p">เข้าสู่ระบบด้วย Google</button><button id="out" class="hide">ออกจากระบบ</button></div>
+</div>
 <div class="row" id="tabs"><button id="tS" class="p">แชร์ร่วมกัน</button><button id="tM" class="hide">ของฉัน</button></div>
 <div id="err" class="sub"></div>
-<div id="form" class="card hide" style="margin-top:0">
+<div id="form" class="card hide">
   <div class="row"><input id="t" placeholder="ชื่อโค้ด"><select id="l" style="max-width:140px"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>SQL</option><option>Bash</option><option>อื่นๆ</option></select></div>
   <textarea id="c" placeholder="วางโค้ดที่นี่"></textarea>
-  <label class="sub" style="display:block;margin:8px 0"><input type="checkbox" id="sh" style="width:auto"> แชร์ให้ทุกคนเห็น (ไม่ต้องล็อกอินก็ดูได้)</label>
+  <label class="sub" style="display:block;margin:10px 0"><input type="checkbox" id="sh" style="width:auto"> แชร์ให้ทุกคนเห็น (ไม่ต้องล็อกอินก็ดูได้)</label>
   <button class="p" id="save">บันทึก</button>
 </div>
-<input id="q" placeholder="ค้นหา…" style="margin-top:16px">
+<input id="q" placeholder="ค้นหา…">
 <div id="list"></div>
+<div class="foot">FUTURE <b>IN PROGRESS</b> · 2000</div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
