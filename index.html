@@ -5,7 +5,7 @@
 <title>Winter - คลังเก็บโค้ด</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07050f">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9c2ff'/%3E%3Cstop offset='.5' stop-color='%23a66bff'/%3E%3Cstop offset='1' stop-color='%236a3de8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23120a28'/%3E%3Cg stroke='url(%23g)' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M32 8V56M32 16L25 9M32 16L39 9M32 25L26 19M32 25L38 19'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 32 32)'/%3E%3Cuse href='%23a' transform='rotate(120 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23eadcff'/%3E%3Cstop offset='.5' stop-color='%23b27dff'/%3E%3Cstop offset='1' stop-color='%237b4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230d0720'/%3E%3Cg stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M32 5V59M32 18L21 8M32 18L43 8'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60 32 32)'/%3E%3Cuse href='%23a' transform='rotate(120 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 16px
 .eyebrow{font:500 .68rem/1 var(--disp);letter-spacing:.22em;color:var(--mut);margin-bottom:8px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(166,107,255,.8))}
+.logo{width:56px;height:56px;flex:none;filter:drop-shadow(0 0 14px rgba(166,107,255,.95))}
 h1{margin:0;font:900 2rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;
   background:var(--chrome);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
@@ -105,7 +105,15 @@ button.p:hover{box-shadow:0 0 26px rgba(190,120,255,.8),inset 0 1px 0 rgba(255,2
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--holo);opacity:.8}
 .card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;
   background:radial-gradient(closest-side,rgba(180,140,255,.28),transparent);pointer-events:none}
-#form{margin-top:0}
+#modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,2,14,.65);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fd .18s ease}
+#modal.hide{display:none}
+#form{margin:0;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:pop .24s cubic-bezier(.2,1.3,.4,1)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mh h2{margin:0;font:800 1rem var(--disp);letter-spacing:.12em;text-transform:uppercase;background:var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.x{padding:4px 12px;font-size:1.1rem;line-height:1}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 .card h3{margin:0;font-size:1.02rem;font-weight:600}
 #list{counter-reset:n}
 #list .card{counter-increment:n}
@@ -123,7 +131,7 @@ pre::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:rgba(1
 .foot{margin-top:40px;text-align:center;font:500 .66rem var(--disp);letter-spacing:.24em;color:#6f69a0}
 .foot b{background:var(--holo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:800}
 
-@media(max-width:480px){h1{font-size:1.6rem}.logo{width:38px;height:38px}}
+@media(max-width:480px){h1{font-size:1.6rem}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.spark{animation:none}}
 </style>
 </head>
@@ -133,19 +141,20 @@ pre::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:rgba(1
 <div class="eyebrow">// Y2K_SNIPPET_VAULT · v2.4</div>
 <div class="top">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d6ff"/><stop offset=".5" stop-color="#a66bff"/><stop offset="1" stop-color="#6a3de8"/></linearGradient></defs><g stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" fill="none"><g id="la"><path d="M32 6V58M32 15L25 8M32 15L39 8M32 24L26 18M32 24L38 18"/></g><use href="#la" transform="rotate(60 32 32)"/><use href="#la" transform="rotate(120 32 32)"/></g><circle cx="32" cy="32" r="3.2" fill="#fff"/></svg>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eadcff"/><stop offset=".5" stop-color="#b27dff"/><stop offset="1" stop-color="#7b4dff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0d0720" stroke="#b48cff" stroke-opacity=".5"/><g stroke="url(#lg)" stroke-width="6" stroke-linecap="round" fill="none"><g id="la"><path d="M32 7V57M32 18L22 9M32 18L42 9"/></g><use href="#la" transform="rotate(60 32 32)"/><use href="#la" transform="rotate(120 32 32)"/></g></svg>
     <div><h1>Winter</h1><div class="sub" id="who"></div></div>
   </div>
   <div class="acts"><button id="in" class="p">เข้าสู่ระบบด้วย Google</button><button id="out" class="hide">ออกจากระบบ</button></div>
 </div>
-<div class="row" id="tabs"><button id="tS" class="p">แชร์ร่วมกัน</button><button id="tM" class="hide">ของฉัน</button></div>
+<div class="row" id="tabs" style="align-items:center"><button id="tS" class="p">แชร์ร่วมกัน</button><button id="tM" class="hide">ของฉัน</button><button id="add" class="p hide" style="margin-left:auto">＋ เพิ่มโค้ด</button></div>
 <div id="err" class="sub"></div>
-<div id="form" class="card hide">
+<div id="modal" class="hide"><div id="form" class="card">
+  <div class="mh"><h2>New Snippet</h2><button class="x" id="cl" aria-label="ปิด">✕</button></div>
   <div class="row"><input id="t" placeholder="ชื่อโค้ด"><select id="l" style="max-width:140px"><option>JavaScript</option><option>Python</option><option>HTML/CSS</option><option>SQL</option><option>Bash</option><option>อื่นๆ</option></select></div>
   <textarea id="c" placeholder="วางโค้ดที่นี่"></textarea>
   <label class="sub" style="display:block;margin:10px 0"><input type="checkbox" id="sh" style="width:auto"> แชร์ให้ทุกคนเห็น (ไม่ต้องล็อกอินก็ดูได้)</label>
   <button class="p" id="save">บันทึก</button>
-</div>
+</div></div>
 <input id="q" placeholder="ค้นหา…">
 <div id="list"></div>
 <div class="foot">FUTURE <b>IN PROGRESS</b> · 2000</div>
@@ -172,7 +181,7 @@ var SH=db.collection("shared");
 $("in").onclick=function(){$("err").textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$("err").textContent=e.message})};
 $("out").onclick=function(){auth.signOut()};
 $("tS").onclick=function(){setTab("S")};$("tM").onclick=function(){setTab("M")};
-function setTab(t){tab=t;$("tS").className=t=="S"?"p":"";$("tM").className=(t=="M"?"p":"")+(uid?"":" hide");$("form").classList.toggle("hide",!(t=="M"&&uid));render()}
+function setTab(t){tab=t;$("tS").className=t=="S"?"p":"";$("tM").className=(t=="M"?"p":"")+(uid?"":" hide");$("add").classList.toggle("hide",!(t=="M"&&uid));if(!(t=="M"&&uid))closeM();render()}
 SH.onSnapshot(function(s){shared=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(e){$("err").textContent="อ่านข้อมูลแชร์ไม่ได้: "+e.message});
 auth.onAuthStateChanged(function(u){
   if(u1){u1();u1=null}
@@ -182,6 +191,11 @@ auth.onAuthStateChanged(function(u){
   if(u){u1=col().onSnapshot(function(s){mine=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(e){$("err").textContent="อ่านข้อมูลไม่ได้: "+e.message})}
   setTab(u?"M":"S");
 });
+function openM(){$("modal").classList.remove("hide");setTimeout(function(){$("t").focus()},50)}
+function closeM(){$("modal").classList.add("hide")}
+$("add").onclick=openM;$("cl").onclick=closeM;
+$("modal").onclick=function(e){if(e.target===this)closeM()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
 function btn(t,f){var b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
 function render(){
   var q=$("q").value.toLowerCase(),box=$("list");box.textContent="";
@@ -224,7 +238,7 @@ $("save").onclick=function(){
   if(!t||!c.trim()||!uid)return;
   var x={title:t,lang:$("l").value,code:c,ts:Date.now(),shared:$("sh").checked};
   var ref=col().doc();
-  ref.set(x).then(function(){return x.shared?pub(ref.id,x):null}).then(function(){$("t").value="";$("c").value="";$("sh").checked=false}).catch(function(e){alert("บันทึกไม่ได้: "+e.message)});
+  ref.set(x).then(function(){return x.shared?pub(ref.id,x):null}).then(function(){$("t").value="";$("c").value="";$("sh").checked=false;closeM()}).catch(function(e){alert("บันทึกไม่ได้: "+e.message)});
 };
 $("q").oninput=render;
 </script>
